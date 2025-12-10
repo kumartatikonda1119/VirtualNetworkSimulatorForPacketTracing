@@ -1,0 +1,52 @@
+{
+  "name": "basic",
+  "description": "Basic scenario with simple DNS, routing and firewall rules",
+  "dns": {
+    "records": [
+      {
+        "type": "A",
+        "name": "example.com",
+        "address": "192.168.1.10"
+      },
+      {
+        "type": "CNAME",
+        "name": "www.example.com",
+        "alias": "example.com"
+      }
+    ]
+  },
+  "routing": {
+    "routes": [
+      {
+        "name": "Router-Default",
+        "destination": "0.0.0.0/0",
+        "nextHop": "10.0.0.1",
+        "interface": "eth0"
+      },
+      {
+        "name": "Router-LAN",
+        "destination": "192.168.1.0/24",
+        "nextHop": "192.168.0.1",
+        "interface": "eth1"
+      }
+    ]
+  },
+  "firewall": {
+    "rules": [
+      {
+        "id": 1,
+        "action": "allow",
+        "protocol": "TCP",
+        "source": "0.0.0.0/0",
+        "destinationPort": 80
+      },
+      {
+        "id": 2,
+        "action": "deny",
+        "protocol": "TCP",
+        "source": "0.0.0.0/0",
+        "destinationPort": 22
+      }
+    ]
+  }
+}

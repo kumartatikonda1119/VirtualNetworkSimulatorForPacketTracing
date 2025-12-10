@@ -1,0 +1,70 @@
+{
+  "name": "complex",
+  "description": "Complex scenario demonstrating NXDOMAIN, no-route, and stricter firewall rules",
+  "dns": {
+    "records": [
+      {
+        "type": "A",
+        "name": "service.internal",
+        "address": "10.0.1.50"
+      },
+      {
+        "type": "CNAME",
+        "name": "api.service.internal",
+        "alias": "service.internal"
+      },
+      {
+        "type": "A",
+        "name": "public.example.com",
+        "address": "172.16.5.10"
+      }
+    ]
+  },
+  "routing": {
+    "routes": [
+      {
+        "name": "Router-Edge",
+        "destination": "10.0.0.0/8",
+        "nextHop": "10.0.0.1",
+        "interface": "edge0"
+      },
+      {
+        "name": "Router-Internal",
+        "destination": "10.0.1.0/24",
+        "nextHop": "10.0.1.1",
+        "interface": "int0"
+      },
+      {
+        "name": "Router-Services",
+        "destination": "172.16.0.0/16",
+        "nextHop": "172.16.0.1",
+        "interface": "svc0"
+      }
+    ]
+  },
+  "firewall": {
+    "rules": [
+      {
+        "id": 1,
+        "action": "deny",
+        "protocol": "TCP",
+        "source": "0.0.0.0/0",
+        "destinationPort": 22
+      },
+      {
+        "id": 2,
+        "action": "allow",
+        "protocol": "TCP",
+        "source": "10.0.0.0/8",
+        "destinationPortRange": [8000, 9000]
+      },
+      {
+        "id": 3,
+        "action": "allow",
+        "protocol": "UDP",
+        "source": "0.0.0.0/0",
+        "destinationPort": 53
+      }
+    ]
+  }
+}
